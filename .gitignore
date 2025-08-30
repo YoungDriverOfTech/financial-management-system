@@ -1,2 +1,5 @@
 /backend/target/
 /backend/.idea/
+/.idea/
+/frontend/node_modules/
+/frontend/dist/

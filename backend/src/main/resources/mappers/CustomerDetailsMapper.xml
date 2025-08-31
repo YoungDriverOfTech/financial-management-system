@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ordermanagement.mapper.CustomerDetailsMapper">
+
+    <insert id="insert" parameterType="com.example.ordermanagement.entity.CustomerDetails"
+         useGeneratedKeys="true" keyProperty="id">
+     INSERT INTO customer_details (customer_id, address, my_number, birthday)
+     VALUES (#{customerId}, #{address}, #{myNumber}, #{birthday})
+    </insert>
+
+    <select id="findByMyNumber" parameterType="java.lang.String">
+        select id, customer_id, address, my_number, birthday from customer_details where my_number = #{myNumber};
+    </select>
+
+    <update id="updateById">
+        UPDATE customer_details
+        SET address = #{address}, birthday = #{birthday}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByCustomerId">
+        delete from customer_details where customer_id = #{id}
+    </delete>
+
+
+
+</mapper>

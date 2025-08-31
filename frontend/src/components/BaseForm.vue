@@ -28,6 +28,7 @@
               :required="field.required"
               v-model="formData[field.key]"
               class="form-control"
+              :disabled="field.disabled"
             />
             
             <select
@@ -36,6 +37,7 @@
               :required="field.required"
               v-model="formData[field.key]"
               class="form-select"
+              :disabled="field.disabled"
             >
               <option value="">{{ field.placeholder || 'Select...' }}</option>
               <option v-for="option in field.options" :key="option.value" :value="option.value">
@@ -51,6 +53,7 @@
               :rows="field.rows || 3"
               v-model="formData[field.key]"
               class="form-control"
+              :disabled="field.disabled"
             ></textarea>
             
             <input
@@ -60,6 +63,7 @@
               :required="field.required"
               v-model="formData[field.key]"
               class="form-control"
+              :disabled="field.disabled"
             />
             
             <small v-if="field.hint" class="form-text text-muted">{{ field.hint }}</small>
@@ -73,7 +77,7 @@
           {{ submitText }}
         </button>
         <button type="button" @click="$emit('cancel')" class="btn btn-secondary">
-          Cancel
+          キャンセル
         </button>
       </div>
     </form>

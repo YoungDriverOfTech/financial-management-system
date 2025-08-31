@@ -1,5 +1,6 @@
 package com.example.ordermanagement.mapper;
 
+import com.example.ordermanagement.dto.CustomerDTO;
 import com.example.ordermanagement.entity.Customer;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -10,10 +11,13 @@ import java.util.Optional;
 public interface CustomerMapper {
 
     // 全顧客取得
-    List<Customer> findAll();
+    List<CustomerDTO> findAll();
 
     // IDで顧客取得
     Optional<Customer> findById(Long id);
+
+    // IDで全部顧客取得
+    Optional<CustomerDTO> findAllInfoById(Long id);
 
     // メールアドレスで顧客検索
     Optional<Customer> findByEmail(String email);
@@ -32,4 +36,6 @@ public interface CustomerMapper {
 
     // 名前検索
     List<Customer> findByNameContaining(String name);
+
+    void updateById(Customer customer);
 }

@@ -1,5 +1,6 @@
 package com.example.ordermanagement.controller;
 
+import com.example.ordermanagement.dto.CustomerDTO;
 import com.example.ordermanagement.entity.Customer;
 import com.example.ordermanagement.service.CustomerService;
 import jakarta.validation.Valid;
@@ -28,9 +29,9 @@ public class CustomerController {
      * 全顧客を取得
      */
     @GetMapping
-    public ResponseEntity<List<Customer>> getAllCustomers() {
+    public ResponseEntity<List<CustomerDTO>> getAllCustomers() {
         try {
-            List<Customer> customers = customerService.getAllCustomers();
+            List<CustomerDTO> customers = customerService.getAllCustomers();
             return ResponseEntity.ok(customers);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -41,14 +42,15 @@ public class CustomerController {
      * IDで顧客を取得
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getCustomerById(@PathVariable Long id) {
+    public ResponseEntity<CustomerDTO> getCustomerById(@PathVariable Long id) {
         try {
-            Optional<Customer> customer = customerService.getCustomerById(id);
+            Optional<CustomerDTO> customer = customerService.getCustomerById(id);
             if (customer.isPresent()) {
                 return ResponseEntity.ok(customer.get());
             }
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -70,29 +72,17 @@ public class CustomerController {
     }
 
     /**
-     * 名前で顧客を検索
-     */
-    @GetMapping("/search")
-    public ResponseEntity<List<Customer>> searchCustomers(@RequestParam(required = false) String name) {
-        try {
-            List<Customer> customers = customerService.searchCustomersByName(name);
-            return ResponseEntity.ok(customers);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
-
-    /**
      * 新規顧客を作成
      */
     @PostMapping
-    public ResponseEntity<?> createCustomer(@Valid @RequestBody Customer customer) {
+    public ResponseEntity<?> createCustomer(@Valid @RequestBody CustomerDTO customerDTO) {
         try {
-            Customer createdCustomer = customerService.createCustomer(customer);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdCustomer);
+            customerService.createCustomer(customerDTO);
+            return ResponseEntity.ok(HttpStatus.OK);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "サーバー内部エラーが発生しました"));
         }
@@ -101,10 +91,13 @@ public class CustomerController {
     /**
      * 顧客情報を更新
      */
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateCustomer(@PathVariable Long id, @Valid @RequestBody Customer customer) {
+    @PutMapping("/{id}/{detailId}")
+    public ResponseEntity<?> updateCustomer(
+            @PathVariable Long id, @PathVariable Long detailId, @Valid @RequestBody CustomerDTO customerDTO) {
         try {
-            Customer updatedCustomer = customerService.updateCustomer(id, customer);
+            customerDTO.setId(id);
+            customerDTO.setDetailId(detailId);
+            CustomerDTO updatedCustomer = customerService.updateCustomer(customerDTO);
             return ResponseEntity.ok(updatedCustomer);
         } catch (RuntimeException e) {
             if (e.getMessage().contains("見つかりません")) {
@@ -123,11 +116,8 @@ public class CustomerController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCustomer(@PathVariable Long id) {
         try {
-            boolean deleted = customerService.deleteCustomer(id);
-            if (deleted) {
-                return ResponseEntity.ok(Map.of("message", "顧客が正常に削除されました"));
-            }
-            return ResponseEntity.notFound().build();
+            customerService.deleteCustomer(id);
+            return ResponseEntity.ok(Map.of("message", "顧客が正常に削除されました"));
         } catch (RuntimeException e) {
             if (e.getMessage().contains("見つかりません")) {
                 return ResponseEntity.notFound().build();

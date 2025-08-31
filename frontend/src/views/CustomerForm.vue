@@ -20,7 +20,8 @@ export default {
     BaseForm
   },
   props: {
-    id: String
+    id: String,
+    detailId: String
   },
   data() {
     return {
@@ -33,7 +34,8 @@ export default {
           type: 'text',
           placeholder: '氏名を入力してください',
           required: true,
-          colClass: 'col-md-6'
+          colClass: 'col-md-6',
+          disabled: true
         },
         {
           key: 'email',
@@ -41,13 +43,36 @@ export default {
           type: 'email',
           placeholder: 'メールアドレスを入力してください',
           required: true,
-          colClass: 'col-md-6'
+          colClass: 'col-md-6',
+          disabled: true
         },
         {
           key: 'phone',
           label: '電話番号',
           type: 'text',
           placeholder: '電話番号を入力してください',
+          colClass: 'col-md-6'
+        },
+        {
+          key: 'address',
+          label: '住所',
+          type: 'text',
+          placeholder: '住所を入力してください',
+          colClass: 'col-md-6'
+        },
+        {
+          key: 'myNumber',
+          label: '個人番号',
+          type: 'text',
+          placeholder: '個人番号を入力してください',
+          colClass: 'col-md-6',
+          disabled: true
+        },
+        {
+          key: 'birthday',
+          label: '生年月日',
+          type: 'date',
+          placeholder: '生年月日を入力してください',
           colClass: 'col-md-6'
         }
       ]
@@ -81,7 +106,7 @@ export default {
         this.loading = true
         
         if (this.isEdit) {
-          await customerService.updateCustomer(this.id, formData)
+          await customerService.updateCustomer(this.id, this.detailId, formData)
         } else {
           await customerService.createCustomer(formData)
         }

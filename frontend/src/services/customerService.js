@@ -69,14 +69,14 @@ export const customerService = {
           createdAt: new Date().toISOString()
         }
       }
-      throw new Error(error.response?.data?.message || 'Failed to create customer')
+      throw new Error(error.response?.data?.error || 'Failed to create customer')
     }
   },
 
   // Update customer
-  async updateCustomer(id, customerData) {
+  async updateCustomer(id, detailId, customerData) {
     try {
-      const response = await api.put(`/customers/${id}`, customerData)
+      const response = await api.put(`/customers/${id}/${detailId}`, customerData)
       return response.data
     } catch (error) {
       if (error.code === 'ERR_NETWORK') {

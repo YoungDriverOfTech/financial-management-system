@@ -1,6 +1,9 @@
 package com.example.ordermanagement.service;
 
+import com.example.ordermanagement.dto.CustomerDTO;
 import com.example.ordermanagement.entity.Customer;
+import com.example.ordermanagement.entity.CustomerDetails;
+import com.example.ordermanagement.mapper.CustomerDetailsMapper;
 import com.example.ordermanagement.mapper.CustomerMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,25 +17,24 @@ import java.util.Optional;
 @Transactional
 public class CustomerService {
 
-    private final CustomerMapper customerMapper;
+    @Autowired
+    private CustomerMapper customerMapper;
 
     @Autowired
-    public CustomerService(CustomerMapper customerMapper) {
-        this.customerMapper = customerMapper;
-    }
+    private CustomerDetailsMapper customerDetailsMapper;
 
     /**
      * 全顧客を取得
      */
-    public List<Customer> getAllCustomers() {
+    public List<CustomerDTO> getAllCustomers() {
         return customerMapper.findAll();
     }
 
     /**
      * IDで顧客を取得
      */
-    public Optional<Customer> getCustomerById(Long id) {
-        return customerMapper.findById(id);
+    public Optional<CustomerDTO> getCustomerById(Long id) {
+        return customerMapper.findAllInfoById(id);
     }
 
     /**
@@ -45,65 +47,75 @@ public class CustomerService {
     /**
      * 新規顧客を作成
      */
-    public Customer createCustomer(Customer customer) {
+    public void createCustomer(CustomerDTO customerDTO) {
         // メールアドレスの重複チェック
-        Optional<Customer> existingCustomer = customerMapper.findByEmail(customer.getEmail());
+        Optional<Customer> existingCustomer = customerMapper.findByEmail(customerDTO.getEmail());
         if (existingCustomer.isPresent()) {
             throw new RuntimeException("このメールアドレスは既に登録されています");
         }
 
+        // entity作成
+        Customer customer = new Customer();
+        customer.setName(customerDTO.getName());
+        customer.setEmail(customerDTO.getEmail());
+        customer.setPhone(customerDTO.getPhone());
         // 作成日時設定
         customer.setCreatedAt(LocalDateTime.now());
-        
-        // データベースに保存
+
+        // ユーザー情報登録
         int result = customerMapper.insert(customer);
         if (result <= 0) {
             throw new RuntimeException("顧客の登録に失敗しました");
         }
-        
-        return customer;
+
+        // ユーザー詳細情報登録
+        CustomerDetails customerDetails = new CustomerDetails();
+        customerDetails.setCustomerId(customer.getId());
+        customerDetails.setAddress(customerDTO.getAddress());
+        customerDetails.setMyNumber(customerDTO.getMyNumber());
+        customerDetails.setBirthday(customerDTO.getBirthday());
+
+        // mynumber check
+        Optional<CustomerDetails> existingCustomerDetails = customerDetailsMapper.findByMyNumber(customerDetails.getMyNumber());
+        if (existingCustomerDetails.isPresent()) {
+            throw new RuntimeException("この個人番号は既に登録されています");
+        }
+
+        int results = customerDetailsMapper.insert(customerDetails);
+        if (results <= 0) {
+            throw new RuntimeException("顧客の詳細情報登録に失敗しました");
+        }
     }
 
     /**
      * 顧客情報を更新
      */
-    public Customer updateCustomer(Long id, Customer customer) {
-        // 存在チェック
-        Optional<Customer> existingCustomer = customerMapper.findById(id);
-        if (existingCustomer.isEmpty()) {
-            throw new RuntimeException("顧客が見つかりません");
-        }
+    public CustomerDTO updateCustomer(CustomerDTO customerDTO) {
 
-        // メールアドレス重複チェック（自分以外）
-        Optional<Customer> customerWithSameEmail = customerMapper.findByEmail(customer.getEmail());
-        if (customerWithSameEmail.isPresent() && !customerWithSameEmail.get().getId().equals(id)) {
-            throw new RuntimeException("このメールアドレスは既に他の顧客で使用されています");
-        }
+        // お客様情報を更新する
+        Customer customer = new Customer();
+        customer.setId(customerDTO.getId());
+        customer.setPhone(customerDTO.getPhone());
+        customerMapper.updateById(customer);
 
-        // IDを設定して更新
-        customer.setId(id);
-        customer.setCreatedAt(existingCustomer.get().getCreatedAt()); // 作成日は変更しない
-
-        int result = customerMapper.update(customer);
-        if (result <= 0) {
-            throw new RuntimeException("顧客の更新に失敗しました");
-        }
-
-        return customer;
+        // お客様詳細情報を更新する
+        CustomerDetails customerDetails = new CustomerDetails();
+        customerDetails.setId(customerDTO.getDetailId());
+        customerDetails.setAddress(customerDTO.getAddress());
+        customerDetails.setBirthday(customerDTO.getBirthday());
+        customerDetailsMapper.updateById(customerDetails);
+        return customerDTO;
     }
 
     /**
      * 顧客を削除
      */
-    public boolean deleteCustomer(Long id) {
-        // 存在チェック
-        Optional<Customer> customer = customerMapper.findById(id);
-        if (customer.isEmpty()) {
-            throw new RuntimeException("顧客が見つかりません");
-        }
+    public void deleteCustomer(Long id) {
+        // お客様情報を削除
+        customerMapper.deleteById(id);
 
-        int result = customerMapper.deleteById(id);
-        return result > 0;
+        // お客様詳細情報を削除
+        customerDetailsMapper.deleteByCustomerId(id);
     }
 
     /**
@@ -113,13 +125,4 @@ public class CustomerService {
         return customerMapper.count();
     }
 
-    /**
-     * 名前で顧客を検索
-     */
-    public List<Customer> searchCustomersByName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            return getAllCustomers();
-        }
-        return customerMapper.findByNameContaining(name.trim());
-    }
 }

@@ -20,14 +20,27 @@
         <result property="email" column="email"/>
         <result property="phone" column="phone"/>
         <result property="createdAt" column="created_at"/>
+        <result property="detailId" column="detail_id"/>
         <result property="address" column="address"/>
         <result property="myNumber" column="my_number"/>
         <result property="birthday" column="birthday"/>
     </resultMap>
 
     <!-- 全顧客取得 -->
-    <select id="findAll" resultMap="CustomerResultMap">
-        SELECT * FROM customers ORDER BY created_at DESC
+    <select id="findAll" resultMap="CustomerDetailsResultMap">
+        select
+        c.id,
+        c.name,
+        c.email,
+        c.created_at,
+        c.phone,
+        cd.id as detail_id,
+        cd.address,
+        cd.my_number,
+        cd.birthday
+        from
+        customers c
+        left join customer_details cd on c.id = cd.customer_id
     </select>
 
     <!-- IDで顧客取得 -->
@@ -43,6 +56,7 @@
         c.email,
         c.created_at,
         c.phone,
+        cd.id as detail_id,
         cd.address,
         cd.my_number,
         cd.birthday
@@ -69,6 +83,13 @@
         SET name = #{name}, email = #{email}, phone = #{phone}
         WHERE id = #{id}
     </update>
+
+    <update id="updateById">
+        UPDATE customers
+        SET phone = #{phone}
+        WHERE id = #{id}
+    </update>
+
 
     <!-- 顧客削除 -->
     <delete id="deleteById">

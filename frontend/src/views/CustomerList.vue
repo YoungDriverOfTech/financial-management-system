@@ -105,7 +105,7 @@ export default {
           this.$router.push(`/customers/${customer.id}`)
           break
         case 'edit':
-          this.$router.push(`/customers/edit/${customer.id}`)
+          this.$router.push(`/customers/edit/${customer.id}/${customer.detailId}`)
           break
         case 'delete':
           this.deleteCustomer(customer)

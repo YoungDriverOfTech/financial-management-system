@@ -30,7 +30,7 @@ const router = createRouter({
       component: CustomerForm2
     },
     {
-      path: '/customers/edit/:id',
+      path: '/customers/edit/:id/:detailId',
       name: 'EditCustomer',
       component: CustomerForm,
       props: true

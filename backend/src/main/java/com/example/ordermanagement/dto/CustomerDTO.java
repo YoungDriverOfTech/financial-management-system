@@ -24,6 +24,8 @@ public class CustomerDTO {
 
     private LocalDateTime createdAt;
 
+    private Long detailId;
+
     @Size(max = 255, message = "住所は255文字以内で入力してください")
     private String address;
 
@@ -36,13 +38,15 @@ public class CustomerDTO {
     public CustomerDTO() {
     }
 
-    public CustomerDTO(Long id, String name, String email, String phone, LocalDateTime createdAt, String address,
-                       String myNumber, String birthday) {
+    public CustomerDTO(
+            Long id, String name, String email, String phone, LocalDateTime createdAt,
+            Long detailId, String address, String myNumber, String birthday) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.phone = phone;
         this.createdAt = createdAt;
+        this.detailId = detailId;
         this.address = address;
         this.myNumber = myNumber;
         this.birthday = birthday;
@@ -113,14 +117,11 @@ public class CustomerDTO {
         this.birthday = birthday;
     }
 
-    @Override
-    public String toString() {
-        return "Customer{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", createdAt=" + createdAt +
-                '}';
+    public Long getDetailId() {
+        return detailId;
+    }
+
+    public void setDetailId(Long detailId) {
+        this.detailId = detailId;
     }
 }

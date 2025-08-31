@@ -26,7 +26,7 @@ public class CustomerService {
     /**
      * 全顧客を取得
      */
-    public List<Customer> getAllCustomers() {
+    public List<CustomerDTO> getAllCustomers() {
         return customerMapper.findAll();
     }
 
@@ -90,29 +90,21 @@ public class CustomerService {
     /**
      * 顧客情報を更新
      */
-    public Customer updateCustomer(Long id, Customer customer) {
-        // 存在チェック
-        Optional<Customer> existingCustomer = customerMapper.findById(id);
-        if (existingCustomer.isEmpty()) {
-            throw new RuntimeException("顧客が見つかりません");
-        }
+    public CustomerDTO updateCustomer(CustomerDTO customerDTO) {
 
-        // メールアドレス重複チェック（自分以外）
-        Optional<Customer> customerWithSameEmail = customerMapper.findByEmail(customer.getEmail());
-        if (customerWithSameEmail.isPresent() && !customerWithSameEmail.get().getId().equals(id)) {
-            throw new RuntimeException("このメールアドレスは既に他の顧客で使用されています");
-        }
+        // お客様情報を更新する
+        Customer customer = new Customer();
+        customer.setId(customerDTO.getId());
+        customer.setPhone(customerDTO.getPhone());
+        customerMapper.updateById(customer);
 
-        // IDを設定して更新
-        customer.setId(id);
-        customer.setCreatedAt(existingCustomer.get().getCreatedAt()); // 作成日は変更しない
-
-        int result = customerMapper.update(customer);
-        if (result <= 0) {
-            throw new RuntimeException("顧客の更新に失敗しました");
-        }
-
-        return customer;
+        // お客様詳細情報を更新する
+        CustomerDetails customerDetails = new CustomerDetails();
+        customerDetails.setId(customerDTO.getDetailId());
+        customerDetails.setAddress(customerDTO.getAddress());
+        customerDetails.setBirthday(customerDTO.getBirthday());
+        customerDetailsMapper.updateById(customerDetails);
+        return customerDTO;
     }
 
     /**
@@ -136,13 +128,4 @@ public class CustomerService {
         return customerMapper.count();
     }
 
-    /**
-     * 名前で顧客を検索
-     */
-    public List<Customer> searchCustomersByName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            return getAllCustomers();
-        }
-        return customerMapper.findByNameContaining(name.trim());
-    }
 }

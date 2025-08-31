@@ -11,7 +11,7 @@ import java.util.Optional;
 public interface CustomerMapper {
 
     // 全顧客取得
-    List<Customer> findAll();
+    List<CustomerDTO> findAll();
 
     // IDで顧客取得
     Optional<Customer> findById(Long id);
@@ -36,4 +36,6 @@ public interface CustomerMapper {
 
     // 名前検索
     List<Customer> findByNameContaining(String name);
+
+    void updateById(Customer customer);
 }

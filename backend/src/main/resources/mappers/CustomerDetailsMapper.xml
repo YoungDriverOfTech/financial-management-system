@@ -14,6 +14,12 @@
         select id, customer_id, address, my_number, birthday from customer_details where my_number = #{myNumber};
     </select>
 
+    <update id="updateById">
+        UPDATE customer_details
+        SET address = #{address}, birthday = #{birthday}
+        WHERE id = #{id}
+    </update>
+
 
 
 </mapper>

@@ -29,9 +29,9 @@ public class CustomerController {
      * 全顧客を取得
      */
     @GetMapping
-    public ResponseEntity<List<Customer>> getAllCustomers() {
+    public ResponseEntity<List<CustomerDTO>> getAllCustomers() {
         try {
-            List<Customer> customers = customerService.getAllCustomers();
+            List<CustomerDTO> customers = customerService.getAllCustomers();
             return ResponseEntity.ok(customers);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -72,19 +72,6 @@ public class CustomerController {
     }
 
     /**
-     * 名前で顧客を検索
-     */
-    @GetMapping("/search")
-    public ResponseEntity<List<Customer>> searchCustomers(@RequestParam(required = false) String name) {
-        try {
-            List<Customer> customers = customerService.searchCustomersByName(name);
-            return ResponseEntity.ok(customers);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
-
-    /**
      * 新規顧客を作成
      */
     @PostMapping
@@ -104,10 +91,13 @@ public class CustomerController {
     /**
      * 顧客情報を更新
      */
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateCustomer(@PathVariable Long id, @Valid @RequestBody Customer customer) {
+    @PutMapping("/{id}/{detailId}")
+    public ResponseEntity<?> updateCustomer(
+            @PathVariable Long id, @PathVariable Long detailId, @Valid @RequestBody CustomerDTO customerDTO) {
         try {
-            Customer updatedCustomer = customerService.updateCustomer(id, customer);
+            customerDTO.setId(id);
+            customerDTO.setDetailId(detailId);
+            CustomerDTO updatedCustomer = customerService.updateCustomer(customerDTO);
             return ResponseEntity.ok(updatedCustomer);
         } catch (RuntimeException e) {
             if (e.getMessage().contains("見つかりません")) {

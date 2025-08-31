@@ -3,6 +3,7 @@ import Dashboard from '../views/Dashboard.vue'
 import CustomerList from '../views/CustomerList.vue'
 import CustomerForm from '../views/CustomerForm.vue'
 import CustomerDetail from '../views/CustomerDetail.vue'
+import CustomerForm2 from '../views/CustomerForm2.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -22,6 +23,11 @@ const router = createRouter({
       path: '/customers/create',
       name: 'CreateCustomer',
       component: CustomerForm
+    },
+    {
+      path: '/customers/create2',
+      name: 'CreateCustomer2',
+      component: CustomerForm2
     },
     {
       path: '/customers/edit/:id',

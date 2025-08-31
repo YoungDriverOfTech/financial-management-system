@@ -1,6 +1,9 @@
 package com.example.ordermanagement.service;
 
+import com.example.ordermanagement.dto.CustomerDTO;
 import com.example.ordermanagement.entity.Customer;
+import com.example.ordermanagement.entity.CustomerDetails;
+import com.example.ordermanagement.mapper.CustomerDetailsMapper;
 import com.example.ordermanagement.mapper.CustomerMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,12 +17,11 @@ import java.util.Optional;
 @Transactional
 public class CustomerService {
 
-    private final CustomerMapper customerMapper;
+    @Autowired
+    private CustomerMapper customerMapper;
 
     @Autowired
-    public CustomerService(CustomerMapper customerMapper) {
-        this.customerMapper = customerMapper;
-    }
+    private CustomerDetailsMapper customerDetailsMapper;
 
     /**
      * 全顧客を取得
@@ -45,23 +47,44 @@ public class CustomerService {
     /**
      * 新規顧客を作成
      */
-    public Customer createCustomer(Customer customer) {
+    public void createCustomer(CustomerDTO customerDTO) {
         // メールアドレスの重複チェック
-        Optional<Customer> existingCustomer = customerMapper.findByEmail(customer.getEmail());
+        Optional<Customer> existingCustomer = customerMapper.findByEmail(customerDTO.getEmail());
         if (existingCustomer.isPresent()) {
             throw new RuntimeException("このメールアドレスは既に登録されています");
         }
 
+        // entity作成
+        Customer customer = new Customer();
+        customer.setName(customerDTO.getName());
+        customer.setEmail(customerDTO.getEmail());
+        customer.setPhone(customerDTO.getPhone());
         // 作成日時設定
         customer.setCreatedAt(LocalDateTime.now());
-        
-        // データベースに保存
+
+        // ユーザー情報登録
         int result = customerMapper.insert(customer);
         if (result <= 0) {
             throw new RuntimeException("顧客の登録に失敗しました");
         }
-        
-        return customer;
+
+        // ユーザー詳細情報登録
+        CustomerDetails customerDetails = new CustomerDetails();
+        customerDetails.setCustomerId(customer.getId());
+        customerDetails.setAddress(customerDTO.getAddress());
+        customerDetails.setMyNumber(customerDTO.getMyNumber());
+        customerDetails.setBirthday(customerDTO.getBirthday());
+
+        // mynumber check
+        Optional<CustomerDetails> existingCustomerDetails = customerDetailsMapper.findByMyNumber(customerDetails.getMyNumber());
+        if (existingCustomerDetails.isPresent()) {
+            throw new RuntimeException("この個人番号は既に登録されています");
+        }
+
+        int results = customerDetailsMapper.insert(customerDetails);
+        if (results <= 0) {
+            throw new RuntimeException("顧客の詳細情報登録に失敗しました");
+        }
     }
 
     /**

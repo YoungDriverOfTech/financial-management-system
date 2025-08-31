@@ -73,7 +73,7 @@
           {{ submitText }}
         </button>
         <button type="button" @click="$emit('cancel')" class="btn btn-secondary">
-          Cancel
+          キャンセル
         </button>
       </div>
     </form>

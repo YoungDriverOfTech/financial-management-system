@@ -1,5 +1,6 @@
 package com.example.ordermanagement.controller;
 
+import com.example.ordermanagement.dto.CustomerDTO;
 import com.example.ordermanagement.entity.Customer;
 import com.example.ordermanagement.service.CustomerService;
 import jakarta.validation.Valid;
@@ -86,13 +87,14 @@ public class CustomerController {
      * 新規顧客を作成
      */
     @PostMapping
-    public ResponseEntity<?> createCustomer(@Valid @RequestBody Customer customer) {
+    public ResponseEntity<?> createCustomer(@Valid @RequestBody CustomerDTO customerDTO) {
         try {
-            Customer createdCustomer = customerService.createCustomer(customer);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdCustomer);
+            customerService.createCustomer(customerDTO);
+            return ResponseEntity.ok(HttpStatus.OK);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "サーバー内部エラーが発生しました"));
         }

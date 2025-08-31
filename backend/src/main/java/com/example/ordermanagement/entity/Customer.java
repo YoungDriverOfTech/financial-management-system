@@ -9,19 +9,9 @@ import java.time.LocalDateTime;
 public class Customer {
 
     private Long id;
-
-    @NotBlank(message = "氏名は必須です")
-    @Size(max = 100, message = "氏名は100文字以内で入力してください")
     private String name;
-
-    @NotBlank(message = "メールアドレスは必須です")
-    @Email(message = "正しいメールアドレス形式で入力してください")
-    @Size(max = 150, message = "メールアドレスは150文字以内で入力してください")
     private String email;
-
-    @Size(max = 20, message = "電話番号は20文字以内で入力してください")
     private String phone;
-
     private LocalDateTime createdAt;
 
     // コンストラクタ

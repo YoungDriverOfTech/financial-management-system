@@ -69,7 +69,7 @@ export const customerService = {
           createdAt: new Date().toISOString()
         }
       }
-      throw new Error(error.response?.data?.message || 'Failed to create customer')
+      throw new Error(error.response?.data?.error || 'Failed to create customer')
     }
   },
 

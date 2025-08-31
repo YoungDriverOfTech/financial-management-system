@@ -30,13 +30,18 @@
           </div>
           <div class="card-body">
             <div class="row">
+
               <div class="col-md-6">
                 <p><strong>氏名:</strong> {{ customer.name }}</p>
                 <p><strong>メールアドレス:</strong> {{ customer.email }}</p>
                 <p><strong>電話番号:</strong> {{ customer.phone || '-' }}</p>
-              </div>
-              <div class="col-md-6">
                 <p><strong>登録日:</strong> {{ formatDate(customer.createdAt) }}</p>
+              </div>
+
+              <div class="col-md-6">
+                <p><strong>個人番号:</strong> {{ customer.myNumber }}</p>
+                <p><strong>生年月日:</strong> {{ customer.birthday }}</p>
+                <p><strong>住所:</strong> {{ customer.address }}</p>
               </div>
             </div>
           </div>

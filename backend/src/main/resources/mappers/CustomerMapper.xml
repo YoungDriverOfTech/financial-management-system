@@ -13,6 +13,18 @@
         <result property="createdAt" column="created_at"/>
     </resultMap>
 
+    <!-- Result Map for CustomerDetails entity -->
+    <resultMap id="CustomerDetailsResultMap" type="com.example.ordermanagement.dto.CustomerDTO">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="address" column="address"/>
+        <result property="myNumber" column="my_number"/>
+        <result property="birthday" column="birthday"/>
+    </resultMap>
+
     <!-- 全顧客取得 -->
     <select id="findAll" resultMap="CustomerResultMap">
         SELECT * FROM customers ORDER BY created_at DESC
@@ -21,6 +33,23 @@
     <!-- IDで顧客取得 -->
     <select id="findById" resultMap="CustomerResultMap">
         SELECT * FROM customers WHERE id = #{id}
+    </select>
+
+    <!-- IDで全部顧客取得 -->
+    <select id="findAllInfoById" resultMap="CustomerDetailsResultMap">
+        select
+        c.id,
+        c.name,
+        c.email,
+        c.created_at,
+        c.phone,
+        cd.address,
+        cd.my_number,
+        cd.birthday
+        from
+        customers c
+        left join customer_details cd on c.id = cd.customer_id
+        where c.id = #{id}
     </select>
 
     <!-- メールアドレスで顧客検索 -->

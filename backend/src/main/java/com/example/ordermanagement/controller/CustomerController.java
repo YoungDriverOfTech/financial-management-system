@@ -42,14 +42,15 @@ public class CustomerController {
      * IDで顧客を取得
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getCustomerById(@PathVariable Long id) {
+    public ResponseEntity<CustomerDTO> getCustomerById(@PathVariable Long id) {
         try {
-            Optional<Customer> customer = customerService.getCustomerById(id);
+            Optional<CustomerDTO> customer = customerService.getCustomerById(id);
             if (customer.isPresent()) {
                 return ResponseEntity.ok(customer.get());
             }
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }

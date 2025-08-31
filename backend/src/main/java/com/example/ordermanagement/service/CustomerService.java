@@ -33,8 +33,8 @@ public class CustomerService {
     /**
      * IDで顧客を取得
      */
-    public Optional<Customer> getCustomerById(Long id) {
-        return customerMapper.findById(id);
+    public Optional<CustomerDTO> getCustomerById(Long id) {
+        return customerMapper.findAllInfoById(id);
     }
 
     /**

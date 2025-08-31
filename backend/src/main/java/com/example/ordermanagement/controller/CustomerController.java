@@ -116,11 +116,8 @@ public class CustomerController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCustomer(@PathVariable Long id) {
         try {
-            boolean deleted = customerService.deleteCustomer(id);
-            if (deleted) {
-                return ResponseEntity.ok(Map.of("message", "顧客が正常に削除されました"));
-            }
-            return ResponseEntity.notFound().build();
+            customerService.deleteCustomer(id);
+            return ResponseEntity.ok(Map.of("message", "顧客が正常に削除されました"));
         } catch (RuntimeException e) {
             if (e.getMessage().contains("見つかりません")) {
                 return ResponseEntity.notFound().build();

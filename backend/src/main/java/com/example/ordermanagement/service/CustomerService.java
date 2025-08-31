@@ -110,15 +110,12 @@ public class CustomerService {
     /**
      * 顧客を削除
      */
-    public boolean deleteCustomer(Long id) {
-        // 存在チェック
-        Optional<Customer> customer = customerMapper.findById(id);
-        if (customer.isEmpty()) {
-            throw new RuntimeException("顧客が見つかりません");
-        }
+    public void deleteCustomer(Long id) {
+        // お客様情報を削除
+        customerMapper.deleteById(id);
 
-        int result = customerMapper.deleteById(id);
-        return result > 0;
+        // お客様詳細情報を削除
+        customerDetailsMapper.deleteByCustomerId(id);
     }
 
     /**

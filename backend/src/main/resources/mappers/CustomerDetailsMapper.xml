@@ -20,6 +20,10 @@
         WHERE id = #{id}
     </update>
 
+    <delete id="deleteByCustomerId">
+        delete from customer_details where customer_id = #{id}
+    </delete>
+
 
 
 </mapper>

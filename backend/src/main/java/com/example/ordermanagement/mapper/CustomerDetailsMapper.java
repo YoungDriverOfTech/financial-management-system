@@ -16,4 +16,7 @@ public interface CustomerDetailsMapper {
     Optional<CustomerDetails> findByMyNumber(String myNumber);
 
     void updateById(CustomerDetails customerDetails);
+
+
+    void deleteByCustomerId(Long id);
 }

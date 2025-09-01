@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 import java.util.Map;
 
 
@@ -33,4 +35,17 @@ public class AccountController {
                     .body("サーバー内部エラーが発生しました");
         }
     }
+
+    // get accounts
+    @GetMapping
+    public ResponseEntity<List<AccountDTO>> getAllAccounts() {
+        try {
+            List<AccountDTO> accounts = accountService.getAllAccounts();
+            return ResponseEntity.ok(accounts);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
 }

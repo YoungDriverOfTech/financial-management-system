@@ -4,6 +4,23 @@
 
 <mapper namespace="com.example.ordermanagement.mapper.AccountMapper">
 
+
+    <resultMap id="AccountInFoResultMap" type="com.example.ordermanagement.dto.AccountDTO">
+        <id property="customerId" column="customer_id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+        <result property="customerDetailsId" column="customer_details_id"/>
+        <result property="address" column="address"/>
+        <result property="myNumber" column="my_number"/>
+        <result property="birthday" column="birthday"/>
+        <result property="accountId" column="account_id"/>
+        <result property="accountNumber" column="account_number"/>
+        <result property="accountType" column="account_type"/>
+        <result property="createAt" column="create_at"/>
+    </resultMap>
+
+
     <insert id="add" parameterType="com.example.ordermanagement.entity.BankAccounts">
         INSERT INTO bank_accounts (customer_id, account_number, balance, account_type,created_at)
         VALUES (#{customerId}, #{accountNumber}, #{balance}, #{accountType}, #{createdAt})
@@ -11,6 +28,27 @@
 
     <select id="getAccountNumber" parameterType="java.lang.String">
         select count(*) from bank_accounts where account_number = #{accountNumber}
+    </select>
+
+
+    <select id="getAllAccounts" resultMap="AccountInFoResultMap">
+        select
+        c.id as customer_id,
+        c.name,
+        c.email,
+        c.phone,
+        cd.id as customer_details_id,
+        cd.address,
+        cd.my_number,
+        cd.birthday,
+        ba.id as account_id,
+        ba.account_number,
+        ba.account_type,
+        ba.created_at
+        from
+        customers c
+        left join customer_details cd on c.id = cd.customer_id
+        left join bank_accounts ba on c.id = ba.customer_id
     </select>
 
 </mapper>

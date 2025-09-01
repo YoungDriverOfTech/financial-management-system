@@ -1,39 +1,39 @@
 package com.example.ordermanagement.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 public class AccountDTO {
-    private Long id;   // 口座ID
-    private Long customerId;   // 顧客ID
-    private String accountNumber;   // 口座番号
-    private BigDecimal balance;   // 残高
-    private String accountType;   // 口座種別 (enum)
-    private String createdAt;
+    private Long customerId;
+    private String name;
+    private String email;
+    private String phone;
+    private Long customerDetailsId;
+    private String address;
+    private String myNumber;
+    private String birthday;
+    private Long accountId;
+    private String accountNumber;
+    private String createAt;
+    private String accountType;
 
     public AccountDTO() {
     }
 
-    public AccountDTO(Long id, Long customerId, String accountNumber, BigDecimal balance,
-                      String accountType, String createdAt) {
-        this.id = id;
+    public AccountDTO(Long customerId, String name, String email, String phone,
+                      Long customerDetailsId, String address, String myNumber,
+                      String birthday, Long accountId, String accountNumber,
+                      String createAt, String accountType) {
         this.customerId = customerId;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.customerDetailsId = customerDetailsId;
+        this.address = address;
+        this.myNumber = myNumber;
+        this.birthday = birthday;
+        this.accountId = accountId;
         this.accountNumber = accountNumber;
-        this.balance = balance;
+        this.createAt = createAt;
         this.accountType = accountType;
-        this.createdAt = createdAt;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public Long getCustomerId() {
@@ -44,6 +44,70 @@ public class AccountDTO {
         this.customerId = customerId;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public Long getCustomerDetailsId() {
+        return customerDetailsId;
+    }
+
+    public void setCustomerDetailsId(Long customerDetailsId) {
+        this.customerDetailsId = customerDetailsId;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getMyNumber() {
+        return myNumber;
+    }
+
+    public void setMyNumber(String myNumber) {
+        this.myNumber = myNumber;
+    }
+
+    public String getBirthday() {
+        return birthday;
+    }
+
+    public void setBirthday(String birthday) {
+        this.birthday = birthday;
+    }
+
+    public Long getAccountId() {
+        return accountId;
+    }
+
+    public void setAccountId(Long accountId) {
+        this.accountId = accountId;
+    }
+
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -52,12 +116,12 @@ public class AccountDTO {
         this.accountNumber = accountNumber;
     }
 
-    public BigDecimal getBalance() {
-        return balance;
+    public String getCreateAt() {
+        return createAt;
     }
 
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
+    public void setCreateAt(String createAt) {
+        this.createAt = createAt;
     }
 
     public String getAccountType() {
@@ -66,13 +130,5 @@ public class AccountDTO {
 
     public void setAccountType(String accountType) {
         this.accountType = accountType;
-    }
-
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
     }
 }

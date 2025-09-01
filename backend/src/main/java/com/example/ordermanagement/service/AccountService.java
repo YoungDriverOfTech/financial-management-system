@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class AccountService {
     @Autowired
@@ -29,5 +31,11 @@ public class AccountService {
         }
 
         accountMapper.add(accountDTO);
+    }
+
+
+    public List<AccountDTO> getAllAccounts() {
+        List<AccountDTO> accountList = accountMapper.getAllAccounts();
+        return accountList;
     }
 }

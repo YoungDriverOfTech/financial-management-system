@@ -29,6 +29,16 @@ export const accountService = {
     } catch (error) {
       throw new Error(error.response?.data || 'Failed to create account')
     }
+  },  
+
+  // Get all account
+  async getAllAccounts() {
+    try {
+      const response = await api.get('/accounts')
+      return response.data
+    } catch (error) {
+     throw new Error(error.response?.data || 'Failed to get accounts')
+      }
   }
 }
 

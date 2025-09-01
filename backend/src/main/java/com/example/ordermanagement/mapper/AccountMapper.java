@@ -3,6 +3,7 @@ package com.example.ordermanagement.mapper;
 import com.example.ordermanagement.dto.AccountDTO;
 import jakarta.validation.Valid;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -13,5 +14,11 @@ public interface AccountMapper {
     Long getAccountNumber(String accountNumber);
 
 
-    List<AccountDTO> getAllAccounts();
+    List<AccountDTO> getAllAccounts(@Param("name") String name,
+                                    @Param("email") String email,
+                                    @Param("phone") String phone,
+                                    @Param("address") String address,
+                                    @Param("myNumber") String myNumber,
+                                    @Param("birthday") String birthday,
+                                    @Param("accountNumber") String accountNumber);
 }

@@ -38,9 +38,16 @@ public class AccountController {
 
     // get accounts
     @GetMapping
-    public ResponseEntity<List<AccountDTO>> getAllAccounts() {
+    public ResponseEntity<List<AccountDTO>> getAllAccounts(@RequestParam("name") String name,
+                                                           @RequestParam("email") String email,
+                                                           @RequestParam("phone") String phone,
+                                                           @RequestParam("address") String address,
+                                                           @RequestParam("myNumber") String myNumber,
+                                                           @RequestParam("birthday") String birthday,
+                                                           @RequestParam("accountNumber") String accountNumber) {
         try {
-            List<AccountDTO> accounts = accountService.getAllAccounts();
+            List<AccountDTO> accounts = accountService.getAllAccounts(
+                    name, email, phone, address, myNumber, birthday, accountNumber);
             return ResponseEntity.ok(accounts);
         } catch (Exception e) {
             e.printStackTrace();

@@ -32,9 +32,16 @@ export const accountService = {
   },  
 
   // Get all account
-  async getAllAccounts() {
+  async search(searchCondition) {
     try {
-      const response = await api.get('/accounts')
+      // パラメーターを作成
+      let queryParam = "?name=" + searchCondition.name + "&email=" + searchCondition.email
+      + "&phone=" + searchCondition.phone + "&address=" + searchCondition.address
+      + "&myNumber=" + searchCondition.myNumber + "&birthday=" + searchCondition.birthday
+      + "&accountNumber=" + searchCondition.accountNumber;
+
+      // api callしてデータを取得する
+      const response = await api.get('/accounts' + queryParam)
       return response.data
     } catch (error) {
      throw new Error(error.response?.data || 'Failed to get accounts')

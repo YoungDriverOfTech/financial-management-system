@@ -34,8 +34,9 @@ public class AccountService {
     }
 
 
-    public List<AccountDTO> getAllAccounts() {
-        List<AccountDTO> accountList = accountMapper.getAllAccounts();
+    public List<AccountDTO> getAllAccounts(String name, String email, String phone, String address,
+                                           String myNumber, String birthday, String accountNumber) {
+        List<AccountDTO> accountList = accountMapper.getAllAccounts(name, email, phone, address, myNumber, birthday, accountNumber);
         return accountList;
     }
 }

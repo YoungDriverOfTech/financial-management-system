@@ -49,6 +49,29 @@
         customers c
         left join customer_details cd on c.id = cd.customer_id
         left join bank_accounts ba on c.id = ba.customer_id
+        <where>
+            <if test="name != null and name != ''">
+                and c.name = #{name}
+            </if>
+            <if test="email != null and email != ''">
+                and c.email = #{email}
+            </if>
+            <if test="phone != null and phone != ''">
+                and c.phone = #{phone}
+            </if>
+            <if test="address != null and address != ''">
+                and cd.address = #{address}
+            </if>
+            <if test="myNumber != null and myNumber != ''">
+                and cd.my_number = #{myNumber}
+            </if>
+            <if test="birthday != null and birthday != ''">
+                and cd.birthday = #{birthday}
+            </if>
+            <if test="accountNumber != null and accountNumber != ''">
+                and ba.account_number = #{accountNumber}
+            </if>
+        </where>
     </select>
 
 </mapper>

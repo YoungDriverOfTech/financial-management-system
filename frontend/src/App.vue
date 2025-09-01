@@ -72,6 +72,12 @@
                   新規顧客2
                 </router-link>
               </li>
+              <li>
+                <router-link to="/account/create" class="nav-link submenu-link">
+                  <i class="bi bi-plus-circle me-2"></i>
+                  アカウント
+                </router-link>
+              </li>
             </ul>
           </li>
         </ul>

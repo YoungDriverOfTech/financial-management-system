@@ -4,7 +4,10 @@ import CustomerList from '../views/CustomerList.vue'
 import CustomerForm from '../views/CustomerForm.vue'
 import CustomerDetail from '../views/CustomerDetail.vue'
 import CustomerForm2 from '../views/CustomerForm2.vue'
-
+import Account from '../views/Account.vue'
+import AccountDetail from '../views/AccountDetail.vue'
+import AccountList from '../views/AccountList.vue'
+import AccountForm from '../views/Accountform.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -28,6 +31,27 @@ const router = createRouter({
       path: '/customers/create2',
       name: 'CreateCustomer2',
       component: CustomerForm2
+    },
+    {
+      path: '/account/create',
+      name: 'Account',
+      component: Account
+    },
+    {
+      path: '/account/detail/:accountId',
+      name: 'AccountDetail',
+      component: AccountDetail
+    },
+    {
+      path: '/account/list',
+      name: 'AccountList',
+      component: AccountList
+    },
+    {
+      path: '/account/edit/:accountId',
+      name: 'EditAccount',
+      component: AccountForm,
+      props: true
     },
     {
       path: '/customers/edit/:id/:detailId',

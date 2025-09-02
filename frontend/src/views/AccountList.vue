@@ -54,9 +54,9 @@
                 <td>{{item.accountType}}</td>
                 <td>{{item.createdAt}}</td>
                 <td>
-                    <button class="btn btn-outline-secondary" type="button">詳細</button>
+                    <button @click="goToDetails(item.accountId)" class="btn btn-outline-secondary" type="button">詳細</button>
                     <button class="btn btn-outline-secondary" type="button">編集</button>
-                    <button class="btn btn-outline-secondary" type="button">削除</button>
+                    <button @click="deleteAccount(item.accountId)" class="btn btn-outline-secondary" type="button">削除</button>
                 </td>
             </tr>
         </tbody>
@@ -96,6 +96,13 @@ export default{
             birthday: "",
             accountNumber: "",
         }
+    },
+    async deleteAccount(accountId) {
+        await accountService.deleteAccount(accountId);
+        this.search();
+    },
+    goToDetails(accountId){
+        this.$router.push(`/account/detail/${accountId}`)
     }
 }
 }

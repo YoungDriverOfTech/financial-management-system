@@ -5,6 +5,7 @@ import CustomerForm from '../views/CustomerForm.vue'
 import CustomerDetail from '../views/CustomerDetail.vue'
 import CustomerForm2 from '../views/CustomerForm2.vue'
 import Account from '../views/Account.vue'
+import AccountDetail from '../views/AccountDetail.vue'
 import AccountList from '../views/AccountList.vue'
 const router = createRouter({
   history: createWebHistory(),
@@ -34,6 +35,11 @@ const router = createRouter({
       path: '/account/create',
       name: 'Account',
       component: Account
+    },
+    {
+      path: '/account/detail/:accountId',
+      name: 'AccountDetail',
+      component: AccountDetail
     },
     {
       path: '/account/list',

@@ -17,7 +17,7 @@
         <result property="accountId" column="account_id"/>
         <result property="accountNumber" column="account_number"/>
         <result property="accountType" column="account_type"/>
-        <result property="createAt" column="create_at"/>
+        <result property="createdAt" column="created_at"/>
     </resultMap>
 
 
@@ -72,6 +72,28 @@
                 and ba.account_number = #{accountNumber}
             </if>
         </where>
+    </select>
+
+    <delete id="deleteAccount" parameterType="java.lang.Long">
+        delete from bank_accounts where id = #{accountId}
+    </delete>
+
+    <select id="getAccountById" resultMap="AccountInFoResultMap">
+        select
+        c.name,
+        c.email,
+        c.phone,
+        cd.address,
+        cd.my_number,
+        cd.birthday,
+        ba.id as account_id,
+        ba.account_number,
+        ba.created_at
+        from
+        customers c
+        left join customer_details cd on c.id = cd.customer_id
+        left join bank_accounts ba on c.id = ba.customer_id
+        where ba.id = #{id}
     </select>
 
 </mapper>

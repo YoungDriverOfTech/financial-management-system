@@ -12,7 +12,7 @@ public class AccountDTO {
     private String birthday;
     private Long accountId;
     private String accountNumber;
-    private String createAt;
+    private String createdAt;
     private String accountType;
 
     public AccountDTO() {
@@ -21,7 +21,7 @@ public class AccountDTO {
     public AccountDTO(Long customerId, String name, String email, String phone,
                       Long customerDetailsId, String address, String myNumber,
                       String birthday, Long accountId, String accountNumber,
-                      String createAt, String accountType) {
+                      String createdAt, String accountType) {
         this.customerId = customerId;
         this.name = name;
         this.email = email;
@@ -32,7 +32,7 @@ public class AccountDTO {
         this.birthday = birthday;
         this.accountId = accountId;
         this.accountNumber = accountNumber;
-        this.createAt = createAt;
+        this.createdAt = createdAt;
         this.accountType = accountType;
     }
 
@@ -116,12 +116,12 @@ public class AccountDTO {
         this.accountNumber = accountNumber;
     }
 
-    public String getCreateAt() {
-        return createAt;
+    public String getCreatedAt() {
+        return createdAt;
     }
 
-    public void setCreateAt(String createAt) {
-        this.createAt = createAt;
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 
     public String getAccountType() {

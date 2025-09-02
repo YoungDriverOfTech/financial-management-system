@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AccountService {
@@ -38,5 +39,14 @@ public class AccountService {
                                            String myNumber, String birthday, String accountNumber) {
         List<AccountDTO> accountList = accountMapper.getAllAccounts(name, email, phone, address, myNumber, birthday, accountNumber);
         return accountList;
+    }
+
+    public void deleteAccount(Long accountId) {
+        accountMapper.deleteAccount(accountId);
+    }
+
+    public AccountDTO getAccountById(Long id) {
+        AccountDTO account = accountMapper.getAccountById(id);
+        return account;
     }
 }

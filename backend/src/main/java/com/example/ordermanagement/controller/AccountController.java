@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 
 @RestController
@@ -49,6 +50,42 @@ public class AccountController {
             List<AccountDTO> accounts = accountService.getAllAccounts(
                     name, email, phone, address, myNumber, birthday, accountNumber);
             return ResponseEntity.ok(accounts);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    /**
+     * accountを削除
+     */
+    @DeleteMapping("/{accountId}")
+    public ResponseEntity<?> deleteAccount(@PathVariable Long accountId) {
+        try {
+            accountService.deleteAccount(accountId);
+            return ResponseEntity.ok(Map.of("message", "accountが正常に削除されました"));
+        } catch (RuntimeException e) {
+            if (e.getMessage().contains("見つかりません")) {
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "サーバー内部エラーが発生しました"));
+        }
+    }
+
+    /**
+     * IDでaccountを取得
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<AccountDTO> getAccountById(@PathVariable Long id) {
+        try {
+            AccountDTO account = accountService.getAccountById(id);
+            if (account != null) {
+                return ResponseEntity.ok(account);
+            }
+            return ResponseEntity.notFound().build();
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();

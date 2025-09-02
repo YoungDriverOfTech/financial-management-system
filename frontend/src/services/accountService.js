@@ -46,6 +46,23 @@ export const accountService = {
     } catch (error) {
      throw new Error(error.response?.data || 'Failed to get accounts')
       }
+  },
+    // Delete account
+  async deleteAccount(accountId) {
+    try {
+      await api.delete(`/accounts/${accountId}`)
+    } catch (error) {
+      throw new Error(error.response?.data?.message || 'Failed to delete account')
+    }
+  },
+   // Get account by ID
+  async getAccount(id) {
+    try {
+      const response = await api.get(`/accounts/${id}`)
+      return response.data
+    } catch (error) {
+      throw new Error(error.response?.data?.message || 'Failed to fetch account')
+    }
   }
 }
 

@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 @Mapper
 public interface AccountMapper {
@@ -21,4 +22,8 @@ public interface AccountMapper {
                                     @Param("myNumber") String myNumber,
                                     @Param("birthday") String birthday,
                                     @Param("accountNumber") String accountNumber);
+
+    void deleteAccount(Long accountId);
+
+    AccountDTO getAccountById(Long id);
 }

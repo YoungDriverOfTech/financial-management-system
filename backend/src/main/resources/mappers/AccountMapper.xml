@@ -18,6 +18,7 @@
         <result property="accountNumber" column="account_number"/>
         <result property="accountType" column="account_type"/>
         <result property="createdAt" column="created_at"/>
+        <result property="balance" column="balance"/>
     </resultMap>
 
 
@@ -71,6 +72,9 @@
             <if test="accountNumber != null and accountNumber != ''">
                 and ba.account_number = #{accountNumber}
             </if>
+            <if test="customerId != null">
+                and c.id = #{customerId}
+            </if>
         </where>
     </select>
 
@@ -80,6 +84,7 @@
 
     <select id="getAccountById" resultMap="AccountInFoResultMap">
         select
+        c.id as customer_id,
         c.name,
         c.email,
         c.phone,
@@ -88,12 +93,18 @@
         cd.birthday,
         ba.id as account_id,
         ba.account_number,
-        ba.created_at
+        ba.created_at,
+        ba.balance,
+        ba.account_type
         from
         customers c
         left join customer_details cd on c.id = cd.customer_id
         left join bank_accounts ba on c.id = ba.customer_id
         where ba.id = #{id}
     </select>
+
+    <update id="updateAccount" parameterType="com.example.ordermanagement.dto.AccountDTO">
+        update bank_accounts set balance = #{balance} ,account_type = #{accountType} where id = #{accountId}
+    </update>
 
 </mapper>

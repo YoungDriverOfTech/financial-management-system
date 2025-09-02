@@ -8,6 +8,8 @@
                 メール:<input v-model="searchCondition.email" type="text"/>
                 <br>
                 電話番号:<input v-model="searchCondition.phone" type="text"/>
+                <br>
+                顧客ID:<input v-model="searchCondition.customerId" type="text"/>
             </div>
             <div class="col">
                 住所:<input v-model="searchCondition.address" type="text"/>
@@ -29,6 +31,7 @@
     <table class="table">
         <thead>
             <tr>
+                <th scope="col">顧客ID</th>
                 <th scope="col">氏名</th>
                 <th scope="col">メール</th>
                 <th scope="col">電話番号</th>
@@ -44,6 +47,7 @@
         </thead>
         <tbody>
             <tr v-for="(item, index) in accountData" :key="index" >
+                <td>{{item.customerId}}</td>
                 <td>{{item.name}}</td>
                 <td>{{item.email}}</td>
                 <td>{{item.phone}}</td>
@@ -55,8 +59,8 @@
                 <td>{{item.createdAt}}</td>
                 <td>
                     <button @click="goToDetails(item.accountId)" class="btn btn-outline-secondary" type="button">詳細</button>
-                    <button class="btn btn-outline-secondary" type="button">編集</button>
-                    <button @click="deleteAccount(item.accountId)" class="btn btn-outline-secondary" type="button">削除</button>
+                    <button @click="goToUpdate(item.accountId)" class="btn btn-outline-secondary" type="button">編集</button>
+                    <button @click="deleteAccount(item.accountId,item)" class="btn btn-outline-secondary" type="button">削除</button>
                 </td>
             </tr>
         </tbody>
@@ -79,8 +83,16 @@ export default{
             myNumber: "",
             birthday: "",
             accountNumber: "",
+            customerId: ""
         }
     }
+  },
+  mounted() {
+        let id = this.$route.query.customerId
+        if(id){
+            this.searchCondition.customerId = id
+            this.search()
+        }
   },
   methods:{
     async search() {
@@ -95,15 +107,20 @@ export default{
             myNumber: "",
             birthday: "",
             accountNumber: "",
+            customerId: ""
         }
     },
-    async deleteAccount(accountId) {
+    async deleteAccount(accountId,item) {
+        console.log(item);
         await accountService.deleteAccount(accountId);
         this.search();
     },
     goToDetails(accountId){
         this.$router.push(`/account/detail/${accountId}`)
-    }
+    },
+    goToUpdate(accountId){
+        this.$router.push(`/account/edit/${accountId}`)
+    },
 }
 }
 </script>

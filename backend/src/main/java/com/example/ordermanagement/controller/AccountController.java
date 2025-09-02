@@ -45,16 +45,18 @@ public class AccountController {
                                                            @RequestParam("address") String address,
                                                            @RequestParam("myNumber") String myNumber,
                                                            @RequestParam("birthday") String birthday,
-                                                           @RequestParam("accountNumber") String accountNumber) {
+                                                           @RequestParam("accountNumber") String accountNumber,
+                                                           @RequestParam(value = "customerId", required = false) Long customerId) {
         try {
             List<AccountDTO> accounts = accountService.getAllAccounts(
-                    name, email, phone, address, myNumber, birthday, accountNumber);
+                    name, email, phone, address, myNumber, birthday, accountNumber,customerId);
             return ResponseEntity.ok(accounts);
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+
 
     /**
      * accountを削除
@@ -89,6 +91,23 @@ public class AccountController {
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    // update
+    @PutMapping
+    public ResponseEntity<?> updateAccount(@RequestBody AccountDTO accountDTO) {
+        try {
+            accountService.updateAccount(accountDTO);
+            return ResponseEntity.ok(Map.of("message", "accountが正常に更新されました"));
+        } catch (RuntimeException e) {
+            if (e.getMessage().contains("見つかりません")) {
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "サーバー内部エラーが発生しました"));
         }
     }
 

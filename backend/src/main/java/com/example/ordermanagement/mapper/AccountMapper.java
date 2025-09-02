@@ -21,9 +21,12 @@ public interface AccountMapper {
                                     @Param("address") String address,
                                     @Param("myNumber") String myNumber,
                                     @Param("birthday") String birthday,
-                                    @Param("accountNumber") String accountNumber);
+                                    @Param("accountNumber") String accountNumber,
+                                    @Param("customerId") Long customerId);
 
     void deleteAccount(Long accountId);
 
     AccountDTO getAccountById(Long id);
+
+    void updateAccount(AccountDTO accountDTO);
 }

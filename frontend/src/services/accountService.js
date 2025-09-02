@@ -38,7 +38,7 @@ export const accountService = {
       let queryParam = "?name=" + searchCondition.name + "&email=" + searchCondition.email
       + "&phone=" + searchCondition.phone + "&address=" + searchCondition.address
       + "&myNumber=" + searchCondition.myNumber + "&birthday=" + searchCondition.birthday
-      + "&accountNumber=" + searchCondition.accountNumber;
+      + "&accountNumber=" + searchCondition.accountNumber + "&customerId=" + searchCondition.customerId;
 
       // api callしてデータを取得する
       const response = await api.get('/accounts' + queryParam)
@@ -62,6 +62,20 @@ export const accountService = {
       return response.data
     } catch (error) {
       throw new Error(error.response?.data?.message || 'Failed to fetch account')
+    }
+  },
+
+    // Update account
+  async accountUpdate(account) {
+    try {
+      const response = await api.put(`/accounts`, account)
+      return response.data
+    } catch (error) {
+      if (error.code === 'ERR_NETWORK') {
+        console.warn('Backend not available, simulating success')
+        return { id, ...customerData }
+      }
+      throw new Error(error.response?.data?.message || 'Failed to update account')
     }
   }
 }

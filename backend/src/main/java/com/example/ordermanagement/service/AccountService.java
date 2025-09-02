@@ -36,8 +36,8 @@ public class AccountService {
 
 
     public List<AccountDTO> getAllAccounts(String name, String email, String phone, String address,
-                                           String myNumber, String birthday, String accountNumber) {
-        List<AccountDTO> accountList = accountMapper.getAllAccounts(name, email, phone, address, myNumber, birthday, accountNumber);
+                                           String myNumber, String birthday, String accountNumber,Long customerId) {
+        List<AccountDTO> accountList = accountMapper.getAllAccounts(name, email, phone, address, myNumber, birthday, accountNumber,customerId);
         return accountList;
     }
 
@@ -48,5 +48,9 @@ public class AccountService {
     public AccountDTO getAccountById(Long id) {
         AccountDTO account = accountMapper.getAccountById(id);
         return account;
+    }
+
+    public void updateAccount(AccountDTO accountDTO) {
+        accountMapper.updateAccount(accountDTO);
     }
 }

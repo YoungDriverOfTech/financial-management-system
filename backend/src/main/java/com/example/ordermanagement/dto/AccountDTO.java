@@ -1,6 +1,8 @@
 package com.example.ordermanagement.dto;
 
 
+import java.math.BigDecimal;
+
 public class AccountDTO {
     private Long customerId;
     private String name;
@@ -14,14 +16,23 @@ public class AccountDTO {
     private String accountNumber;
     private String createdAt;
     private String accountType;
+    private BigDecimal balance;
 
     public AccountDTO() {
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
     }
 
     public AccountDTO(Long customerId, String name, String email, String phone,
                       Long customerDetailsId, String address, String myNumber,
                       String birthday, Long accountId, String accountNumber,
-                      String createdAt, String accountType) {
+                      String createdAt, String accountType, BigDecimal balance) {
         this.customerId = customerId;
         this.name = name;
         this.email = email;
@@ -34,6 +45,7 @@ public class AccountDTO {
         this.accountNumber = accountNumber;
         this.createdAt = createdAt;
         this.accountType = accountType;
+        this.balance = balance;
     }
 
     public Long getCustomerId() {

@@ -9,6 +9,12 @@
         <button @click="goBack" class="btn btn-secondary">
           一覧に戻る
         </button>
+        <button @click="goToAccountList" class="btn btn-secondary">
+          アカウント一覧
+        </button>
+        <button @click="addAccount" class="btn btn-secondary">
+          アカウント追加
+        </button>
       </div>
     </div>
 
@@ -95,6 +101,12 @@ export default {
     
     goBack() {
       this.$router.push('/customers')
+    },
+    goToAccountList(){
+      this.$router.push(`/account/list?customerId=${this.customer.id}`)
+    },
+    addAccount(){
+      this.$router.push(`/account/create?customerId=${this.customer.id}`)
     }
   }
 }

@@ -8,7 +8,7 @@
 
     <div class="input-group mb-3">
         <span class="input-group-text" id="basic-addon1">顧客ID&nbsp;&nbsp;&nbsp;&nbsp;</span>
-        <input v-model="account.customerId" type="text" class="form-control" aria-label="customer_id" aria-describedby="basic-addon1">
+        <input disabled v-model="account.customerId" type="text" class="form-control" aria-label="customer_id" aria-describedby="basic-addon1">
     </div>
 
     <div class="input-group mb-3">
@@ -47,16 +47,20 @@ export default {
   data() {
     return {
       account: {
-        customerId: 1,                 
-        accountNumber: 850329118,           
+        customerId: "",                 
+        accountNumber: "",            
         accountType: "普通預金", 
-        createdAt: "2025-09-01", 
-        balance: 10 
+        createdAt: "", 
+        balance: 0
       },
       accountTypeOptions: ["普通預金", "当座預金", "定期預金"],
       errorFlag: false,
       errorMessage: ''
     }
+  },
+  mounted() {
+        let id = this.$route.query.customerId
+        this.account.customerId = id
   },
   methods: {
     check() {

@@ -66,16 +66,28 @@
                   新規顧客
                 </router-link>
               </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <div 
+              class="nav-link nav-section"
+              :class="{ 'text-center': !sidebarVisible }"
+              @click="toggleCustomerSection"
+              style="cursor: pointer;"
+            >
+              <i class="bi bi-people me-2"></i>
+              <span v-show="sidebarVisible">
+                アカウント管理
+                <i class="bi bi-chevron-down ms-auto transition-transform" :class="{ 'rotate-180': customerSectionOpen }"></i>
+              </span>
+            </div>
+            
+            <ul class="submenu" v-show="customerSectionOpen && sidebarVisible">
               <li>
-                <router-link to="/customers/create2" class="nav-link submenu-link">
+                <router-link to="/account/list" class="nav-link submenu-link">
                   <i class="bi bi-plus-circle me-2"></i>
-                  新規顧客2
-                </router-link>
-              </li>
-              <li>
-                <router-link to="/account/create" class="nav-link submenu-link">
-                  <i class="bi bi-plus-circle me-2"></i>
-                  アカウント
+                  アカウント一覧
                 </router-link>
               </li>
             </ul>

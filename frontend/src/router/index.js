@@ -7,6 +7,7 @@ import CustomerForm2 from '../views/CustomerForm2.vue'
 import Account from '../views/Account.vue'
 import AccountDetail from '../views/AccountDetail.vue'
 import AccountList from '../views/AccountList.vue'
+import AccountForm from '../views/Accountform.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -45,6 +46,12 @@ const router = createRouter({
       path: '/account/list',
       name: 'AccountList',
       component: AccountList
+    },
+    {
+      path: '/account/edit/:accountId',
+      name: 'EditAccount',
+      component: AccountForm,
+      props: true
     },
     {
       path: '/customers/edit/:id/:detailId',

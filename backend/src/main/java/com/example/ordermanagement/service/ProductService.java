@@ -30,7 +30,7 @@ public class ProductService {
 
         if(!"低".equals(financialProducts.getRiskLevel())  &&
                 !"中".equals(financialProducts.getRiskLevel()) &&
-                !"高'".equals(financialProducts.getRiskLevel())){
+                !"高".equals(financialProducts.getRiskLevel())){
             throw new RuntimeException("リスクレベルが正しくありません");
         }
         financialProducts.setCreatedAt(LocalDateTime.now());

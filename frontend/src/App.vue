@@ -92,6 +92,39 @@
               </li>
             </ul>
           </li>
+
+          <li class="nav-item">
+            <div 
+              class="nav-link nav-section"
+              :class="{ 'text-center': !sidebarVisible }"
+              @click="toggleCustomerSection"
+              style="cursor: pointer;"
+            >
+              <i class="bi bi-people me-2"></i>
+              <span v-show="sidebarVisible">
+                製品管理
+                <i class="bi bi-chevron-down ms-auto transition-transform" :class="{ 'rotate-180': customerSectionOpen }"></i>
+              </span>
+            </div>
+            
+            <ul class="submenu" v-show="customerSectionOpen && sidebarVisible">
+              <li>
+                <router-link to="/product/create" class="nav-link submenu-link">
+                  <i class="bi bi-plus-circle me-2"></i>
+                  製品登録
+                </router-link>
+              </li>
+            </ul>
+
+            <ul class="submenu" v-show="customerSectionOpen && sidebarVisible">
+              <li>
+                <router-link to="/product/list" class="nav-link submenu-link">
+                  <i class="bi bi-plus-circle me-2"></i>
+                  製品一覧
+                </router-link>
+              </li>
+            </ul>
+          </li>
         </ul>
       </nav>
 

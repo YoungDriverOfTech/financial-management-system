@@ -8,6 +8,10 @@ import Account from '../views/Account.vue'
 import AccountDetail from '../views/AccountDetail.vue'
 import AccountList from '../views/AccountList.vue'
 import AccountForm from '../views/Accountform.vue'
+import Product from '../views/Product.vue'
+import ProductList from '../views/ProductList.vue'
+import ProductDetail from '../views/ProductDetail.vue'
+import ProductForm from '../views/ProductForm.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -65,6 +69,30 @@ const router = createRouter({
       component: CustomerDetail,
       props: true
     },
+    {
+      path: '/product/create',
+      name: 'Product',
+      component: Product,
+      props: true
+    },
+    {
+      path: '/product/list',
+      name: 'ProductList',
+      component: ProductList,
+      props: true
+    },
+    {
+      path: '/product/detail/:id',
+      name: 'ProductDetail',
+      component: ProductDetail,
+      props: true
+    },
+    {
+      path: '/product/update/:id',
+      name: 'ProductForm',
+      component: ProductForm,
+      props: true
+    }
   ]
 })
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ordermanagement.mapper.ProductMapper">
+
+
+    <insert id="add" parameterType="com.example.ordermanagement.entity.FinancialProducts">
+        INSERT INTO financial_products (name, product_type, risk_level, created_at)
+        VALUES (#{name}, #{productType}, #{riskLevel}, #{createdAt})
+    </insert>
+
+    <select id="getAllProducts" resultType="com.example.ordermanagement.entity.FinancialProducts">
+        select id,name,product_type,risk_level,created_at from financial_products
+        <where>
+            <if test="productType != null and productType != ''">
+                and product_type = #{productType}
+            </if>
+            <if test="riskLevel != null and riskLevel != ''">
+                and risk_level = #{riskLevel}
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteProduct" parameterType="java.lang.Long">
+        delete from financial_products where id = #{id}
+    </delete>
+
+    <select id="getProductById" resultType="com.example.ordermanagement.entity.FinancialProducts">
+        select id,name,product_type,risk_level,created_at from financial_products where id = #{id}
+    </select>
+
+    <update id="updateProduct" parameterType="com.example.ordermanagement.entity.FinancialProducts">
+        update financial_products set name =#{name}, product_type =#{productType}, risk_level =#{riskLevel}
+        where id = #{id}
+    </update>
+
+
+</mapper>
